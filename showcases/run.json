@@ -1,0 +1,128 @@
+{
+  "repository": "vllm-project/vllm-omni",
+  "pr": 9777,
+  "source_revision": "36f423625f52ed6e7f885ae5fa47f64e05346d2c",
+  "upstream_examples": "https://github.com/Pika-Labs/Pika-H3-Flex/blob/64d81b2e98aa8aa1cf078b07a6ef3aaeae1033da/docs/showcases.md",
+  "checkpoints": {
+    "pika": "Pika-Labs/Pika-H3-Flex@3ff166447d5edb1406107ab8370c42000ce173e4",
+    "base": "MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe",
+    "regenerate": "Efficient-Large-Model/Open-H3-Regenerate-2K-IC@54a7104b204fb46486cf85c2f600942118186d57"
+  },
+  "gpu": "4 x NVIDIA B200; TP4, text encoder TP4, VAE tile parallelism 4",
+  "environment": {
+    "image": "vllm/vllm-omni@sha256:9ebe23bf849e2cc2c0d474db6fbb964ca81ba0cee912b8c21b4bd38b5d1c0791",
+    "diffusers": "0.42.1",
+    "torch": "2.14.0+cu130"
+  },
+  "draft": {
+    "seed": 42,
+    "steps": 6,
+    "precision": "BF16",
+    "fps": 24
+  },
+  "refiner": {
+    "seed": 42,
+    "steps": 3,
+    "sampler": "up3",
+    "window_frames": 124,
+    "alignment": "overlap, cut at midpoint",
+    "encoding": "H.264 CRF 14, original whole-draft AAC stream copied without reencoding",
+    "target_canvases": {
+      "1080p": [
+        1920,
+        1088
+      ],
+      "2k": [
+        2560,
+        1440
+      ],
+      "4k": [
+        3840,
+        2176
+      ]
+    },
+    "center_crop_heights": {
+      "1080p": 1080,
+      "2k": 1440,
+      "4k": 2160
+    }
+  },
+  "cases": [
+    {
+      "id": "camera-rally",
+      "title": "Frog table-tennis rally",
+      "prompt_sha256": "10399ac63973da4bf42ab0eb1cec21bc4d0f9dc531d657fbf0fd9fda5d1d754d",
+      "references": [
+        {
+          "role": "Image 1",
+          "filename": "camera-rally-input-1.png",
+          "sha256": "361bb5ece3af6fb8bb82b33b7b84365bf0a18be0d5fd6641eaf9c333f07d7778"
+        }
+      ]
+    },
+    {
+      "id": "balcony-orbit",
+      "title": "A journey between balconies",
+      "prompt_sha256": "427c7b2dc7f7bb4cee4d5a281c3e10fcbf57b0e3fbe96da6991ab4ea2c155ad2",
+      "references": []
+    },
+    {
+      "id": "sitcom-story",
+      "title": "The birthday-cake heist",
+      "prompt_sha256": "2a2b744089a0b0051369c87bd3721ad3d2c8a63db42a3dcb40e7c852d1aec14c",
+      "references": [
+        {
+          "role": "Image 1",
+          "filename": "sitcom-story-input-1.png",
+          "sha256": "1019efc59982c0c95f5d64ac1b776360c565bec9067737463eff7c184714042b"
+        }
+      ]
+    },
+    {
+      "id": "motion-graphics",
+      "title": "MOVE: kinetic typography",
+      "prompt_sha256": "f17a2b1b7ddeccb352e7ae30e0b28f0694f9afd2018759592c749f2de6271173",
+      "references": [
+        {
+          "role": "Image 1",
+          "filename": "motion-graphics-input-1.png",
+          "sha256": "d4de88aee16f1eaf23539c85e0cd2b4ec96851faa22375d359bf6a4ff6939c7c"
+        }
+      ]
+    },
+    {
+      "id": "product-film",
+      "title": "Feel the bass",
+      "prompt_sha256": "c35f8c6362de150f495058b0d31338465f0f9b24bac865b30fff412fc5238d40",
+      "references": [
+        {
+          "role": "Image 1",
+          "filename": "product-film-input-1.png",
+          "sha256": "c961710fae76fa10b3ce7c9584878f9c5865824147ddfcec18acca553c67381b"
+        }
+      ]
+    },
+    {
+      "id": "motion-transfer",
+      "title": "Record-shop dance",
+      "prompt_sha256": "10066cf3b7f7070d8b1863de67c030275b46fb7ad6fd2c8990aa598d8c7a21a6",
+      "references": [
+        {
+          "role": "Video 1",
+          "filename": "motion-transfer-input-1.mp4",
+          "sha256": "fd5ef02c10aaa096cf558fdc641ac438a4779e0b5a8affd486a9ca50ed45ebef"
+        },
+        {
+          "role": "Image 1",
+          "filename": "motion-transfer-input-2.png",
+          "sha256": "05aaa2918f3af99cf202d2047fa111763f2c0456fe20c2c22445719d2017b0a7"
+        },
+        {
+          "role": "Image 2",
+          "filename": "motion-transfer-input-3.png",
+          "sha256": "f42a00e91f1c903c9826042edd6a9d444d9209fa417f6733ae255e023779f805"
+        }
+      ]
+    }
+  ]
+}

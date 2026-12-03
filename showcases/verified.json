@@ -1,0 +1,235 @@
+{
+  "camera-rally": {
+    "windows": [
+      0,
+      119,
+      238
+    ],
+    "outputs": {
+      "768p": {
+        "sha256": "34f40e1a4b0867558c71cd714fb0d17688abcdf8c9f08cfac0f0815f8a644440",
+        "width": 1344,
+        "height": 768,
+        "frames": 362,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "778fa912714208d90ba4ca868099192a753ce856e1f3c465e49c9a49a8cbf07b",
+        "bytes": 20600727
+      },
+      "1080p": {
+        "sha256": "60ba494b3b31a4d324b0d55a2ddb000107b2b7e549e67ab479025347a608bc12",
+        "width": 1920,
+        "height": 1080,
+        "frames": 362,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "778fa912714208d90ba4ca868099192a753ce856e1f3c465e49c9a49a8cbf07b",
+        "bytes": 38120270
+      },
+      "2k": {
+        "sha256": "a0aef9d449f0bb540a44374b630c9d16abe36cac81bc7a9d08730eac7caf7d45",
+        "width": 2560,
+        "height": 1440,
+        "frames": 362,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "778fa912714208d90ba4ca868099192a753ce856e1f3c465e49c9a49a8cbf07b",
+        "bytes": 56383595
+      }
+    }
+  },
+  "balcony-orbit": {
+    "windows": [
+      0,
+      102,
+      204
+    ],
+    "outputs": {
+      "768p": {
+        "sha256": "153d9e35b2d909dbcf9bc0bd0723340414cfb601dcaf5b401546eb8bf54f58a1",
+        "width": 1344,
+        "height": 768,
+        "frames": 328,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "ed90e1898795acbf1b15f4c013b0bb3687f50265989483f4f37310a3e877bbe0",
+        "bytes": 18141246
+      },
+      "1080p": {
+        "sha256": "373d85e775997f003f1390ede52d1fa66fc1034d8b8b72fc536c04b39f865c9f",
+        "width": 1920,
+        "height": 1080,
+        "frames": 328,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "ed90e1898795acbf1b15f4c013b0bb3687f50265989483f4f37310a3e877bbe0",
+        "bytes": 33168425
+      },
+      "2k": {
+        "sha256": "0c282f700e72508b5cd38b6012c6126a0523c139e90bfe1bf34959d187e6d14f",
+        "width": 2560,
+        "height": 1440,
+        "frames": 328,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "ed90e1898795acbf1b15f4c013b0bb3687f50265989483f4f37310a3e877bbe0",
+        "bytes": 50410706
+      }
+    }
+  },
+  "sitcom-story": {
+    "windows": [
+      0,
+      119,
+      238
+    ],
+    "outputs": {
+      "768p": {
+        "sha256": "b3ef840d1d01944c8abc95f35183c15bfd3e340c964eedd760b759cb41fbcc93",
+        "width": 1344,
+        "height": 768,
+        "frames": 362,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "18d072901ee65dd1284fcbe55b8e548e3e47ed0102140c12ef13185a21b3e8fb",
+        "bytes": 17717920
+      },
+      "1080p": {
+        "sha256": "83d8521e8607eea6b09818115901cdd6e7d6ca9df508f8600c47117870248a1e",
+        "width": 1920,
+        "height": 1080,
+        "frames": 362,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "18d072901ee65dd1284fcbe55b8e548e3e47ed0102140c12ef13185a21b3e8fb",
+        "bytes": 31950525
+      },
+      "2k": {
+        "sha256": "76b762301c0ebbab392fcf47f33d14c1cdae0e31b2130c6663db14d88233118a",
+        "width": 2560,
+        "height": 1440,
+        "frames": 362,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "18d072901ee65dd1284fcbe55b8e548e3e47ed0102140c12ef13185a21b3e8fb",
+        "bytes": 44291464
+      }
+    }
+  },
+  "motion-graphics": {
+    "windows": [
+      0,
+      119,
+      238
+    ],
+    "outputs": {
+      "768p": {
+        "sha256": "3e64a0273b4caaafc2aa0fbec727cf9d0e5de03bc37c767091d81a9efb5eb846",
+        "width": 1344,
+        "height": 768,
+        "frames": 362,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "2030d678cfde0d6e85c866c132e46c3c2ff2a80741e9c2261acdb5975b37be0e",
+        "bytes": 10226587
+      },
+      "1080p": {
+        "sha256": "ce5bcc6387cdee92f6af54c8b157fa9c91c6d186f044dfb700613cf42ec0294d",
+        "width": 1920,
+        "height": 1080,
+        "frames": 362,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "2030d678cfde0d6e85c866c132e46c3c2ff2a80741e9c2261acdb5975b37be0e",
+        "bytes": 17180737
+      },
+      "2k": {
+        "sha256": "8ea6cb345693b7c8efee6b529c89484e4a57404426d63d235933628d4b3a6611",
+        "width": 2560,
+        "height": 1440,
+        "frames": 362,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "2030d678cfde0d6e85c866c132e46c3c2ff2a80741e9c2261acdb5975b37be0e",
+        "bytes": 23408014
+      }
+    }
+  },
+  "product-film": {
+    "windows": [
+      0,
+      119,
+      238
+    ],
+    "outputs": {
+      "768p": {
+        "sha256": "59f39e30335eff5e1ede36e61a7b4d1f7a8851d5577690b55050195c263736b5",
+        "width": 1344,
+        "height": 768,
+        "frames": 362,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "67a721e1cdaf8fa605060252ddc42d6d1f5f1f067901172a350ec407e79da645",
+        "bytes": 13512821
+      },
+      "1080p": {
+        "sha256": "afcbd404c67687076ca4d7bb45e2adbc5e8256663e7282df8c309c6853e0b052",
+        "width": 1920,
+        "height": 1080,
+        "frames": 362,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "67a721e1cdaf8fa605060252ddc42d6d1f5f1f067901172a350ec407e79da645",
+        "bytes": 26019614
+      },
+      "2k": {
+        "sha256": "061cef0ece84430e8b796c20614ac39746572e48a1199b40dcf10caa4601cb4f",
+        "width": 2560,
+        "height": 1440,
+        "frames": 362,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "67a721e1cdaf8fa605060252ddc42d6d1f5f1f067901172a350ec407e79da645",
+        "bytes": 38321393
+      }
+    }
+  },
+  "motion-transfer": {
+    "windows": [
+      0,
+      119
+    ],
+    "outputs": {
+      "768p": {
+        "sha256": "884dc7856e8cde6f3736fa55bc7cec3c83942567e352a2d974f4176b751adc33",
+        "width": 1344,
+        "height": 768,
+        "frames": 243,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "eeca05dd36c5c3c358f8f7409334ad34af69677a4856f6d549d95081752a5f17",
+        "bytes": 14681007
+      },
+      "1080p": {
+        "sha256": "b5627e52c238ec04824e63117b538f536b8db21e8f490333ac2a02cd6a391cb0",
+        "width": 1920,
+        "height": 1080,
+        "frames": 243,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "eeca05dd36c5c3c358f8f7409334ad34af69677a4856f6d549d95081752a5f17",
+        "bytes": 20381383
+      },
+      "2k": {
+        "sha256": "2ad1b82ec9e79b29d4414205707fbd7404d91d4967d80ae70243aaf814a80382",
+        "width": 2560,
+        "height": 1440,
+        "frames": 243,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "eeca05dd36c5c3c358f8f7409334ad34af69677a4856f6d549d95081752a5f17",
+        "bytes": 31030908
+      }
+    }
+  }
+}
