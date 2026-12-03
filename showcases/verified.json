@@ -231,6 +231,16 @@
         "audio_sample_rate": 32000,
         "audio_packets_sha256": "67a721e1cdaf8fa605060252ddc42d6d1f5f1f067901172a350ec407e79da645",
         "bytes": 38321393
+      },
+      "4k": {
+        "sha256": "0b4772c78dd11aa7ecc3dbc8e6771ae9eb01a96ff3996439af0a08f4a4c29aa0",
+        "width": 3840,
+        "height": 2160,
+        "frames": 362,
+        "fps": 24,
+        "audio_sample_rate": 32000,
+        "audio_packets_sha256": "67a721e1cdaf8fa605060252ddc42d6d1f5f1f067901172a350ec407e79da645",
+        "bytes": 87276183
       }
     }
   },
