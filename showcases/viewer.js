@@ -19,6 +19,19 @@ let last = 0;
 let playing = false;
 let sequence = 0;
 let animation = 0;
+let pendingFrame = null;
+
+function saveView() {
+  if (!location.protocol.startsWith("http")) return;
+  const url = new URL(location.href);
+  url.searchParams.set("case",caseSelect.value);
+  url.searchParams.set("size",sizeSelect.value);
+  if (+slider.value) url.searchParams.set("frame",1 + Number(slider.value));
+  else url.searchParams.delete("frame");
+  if (detail.value === "fit") url.searchParams.delete("detail");
+  else url.searchParams.set("detail",detail.value);
+  history.replaceState(null,"",url);
+}
 
 function setDetail() {
   const point = focusPoints[detail.value];
@@ -31,7 +44,7 @@ function setDetail() {
     viewer.style.setProperty("--focus-y",point[1]+"%");
   }
 }
-detail.addEventListener("change",setDetail);
+detail.addEventListener("change",() => { setDetail(); saveView(); });
 window.addEventListener("resize",setDetail);
 
 function pause() {
@@ -49,8 +62,13 @@ function show(n) {
 function seek(n) {
   pause();
   show(n);
-  for (const video of videos) if (video.readyState) video.currentTime = (+slider.value+.25)/fps;
+  pendingFrame=Number(slider.value);
+  for (const video of videos) if (video.readyState) video.currentTime = (pendingFrame+.25)/fps;
+  saveView();
 }
+for (const video of videos) video.addEventListener("loadedmetadata",() => {
+  if (pendingFrame !== null) video.currentTime=(pendingFrame+.25)/fps;
+});
 function tick() {
   if (!playing) return;
   show(Math.floor(draft.currentTime*fps));
@@ -79,6 +97,7 @@ audio.addEventListener("change",() => { draft.muted = !audio.checked; });
 videos.forEach(v => v.addEventListener("ended",() => { if (playing) seek(last); }));
 function changeVideo() {
   pause();
+  pendingFrame=null;
   const choice = catalogue[caseSelect.selectedIndex];
   const size = sizeSelect.value;
   draft.poster = choice.posters["768p"] || "";
@@ -91,12 +110,7 @@ function changeVideo() {
   show(0);
   notice.textContent = "";
   setDetail();
-  if (location.protocol.startsWith("http")) {
-    const url = new URL(location.href);
-    url.searchParams.set("case",choice.id);
-    url.searchParams.set("size",size);
-    history.replaceState(null,"",url);
-  }
+  saveView();
 }
 function changeCase() {
   const choice = catalogue[caseSelect.selectedIndex];
@@ -119,4 +133,11 @@ if (catalogue.length) {
     sizeSelect.value=params.get("size");
     changeVideo();
   }
+  if (Object.hasOwn(focusPoints,params.get("detail"))) {
+    detail.value=params.get("detail");
+    setDetail();
+  }
+  const frame=Number(params.get("frame"));
+  if (Number.isInteger(frame) && frame>=1) seek(frame-1);
+  else saveView();
 }
