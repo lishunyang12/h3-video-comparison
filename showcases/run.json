@@ -124,5 +124,34 @@
         }
       ]
     }
-  ]
+  ],
+  "inference_config": {
+    "tensor_parallel_size": 4,
+    "text_encoder_tp_size": 4,
+    "vae_parallel_mode": "tile",
+    "vae_patch_parallel_size": 4,
+    "diffusion_attention_backend": "CUDNN_ATTN",
+    "enforce_eager": true,
+    "latent_refine_max_tokens_per_rank": 450000,
+    "VLLM_OMNI_VAE_LEGACY_TEMPORAL": "1"
+  },
+  "measured_request_times": {
+    "768p": {
+      "requests": 6,
+      "median_wall_seconds": 39.98
+    },
+    "1080p": {
+      "requests": 17,
+      "median_wall_seconds": 30.1
+    },
+    "2k": {
+      "requests": 17,
+      "median_wall_seconds": 48.17
+    },
+    "4k": {
+      "requests": 17,
+      "median_wall_seconds": 132.58
+    }
+  },
+  "timing_notes": "Wall time per model request. The draft uses one request per showcase. IC measurements are for 124-frame windows and include two early probes with queue time."
 }
