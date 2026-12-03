@@ -10,11 +10,29 @@ const slider = document.getElementById("frame");
 const indicator = document.getElementById("counter");
 const audio = document.getElementById("sound");
 const notice = document.getElementById("notice");
+const detail = document.getElementById("detail");
+const viewer = document.getElementById("viewer");
+const focusPoints = {center:[50,50], tl:[25,25], tr:[75,25], bl:[25,75], br:[75,75]};
+const outputWidths = {"1080p":1920,"2k":2560,"4k":3840};
 const fps = 24;
 let last = 0;
 let playing = false;
 let sequence = 0;
 let animation = 0;
+
+function setDetail() {
+  const point = focusPoints[detail.value];
+  const viewportWidth = viewer.querySelector(".viewport").clientWidth;
+  const pixels = Math.max(viewportWidth,outputWidths[sizeSelect.value] / window.devicePixelRatio);
+  viewer.classList.toggle("detail",Boolean(point));
+  if (point) {
+    viewer.style.setProperty("--detail-width",pixels+"px");
+    viewer.style.setProperty("--focus-x",point[0]+"%");
+    viewer.style.setProperty("--focus-y",point[1]+"%");
+  }
+}
+detail.addEventListener("change",setDetail);
+window.addEventListener("resize",setDetail);
 
 function pause() {
   sequence++;
@@ -72,6 +90,13 @@ function changeVideo() {
   slider.max = last;
   show(0);
   notice.textContent = "";
+  setDetail();
+  if (location.protocol.startsWith("http")) {
+    const url = new URL(location.href);
+    url.searchParams.set("case",choice.id);
+    url.searchParams.set("size",size);
+    history.replaceState(null,"",url);
+  }
 }
 function changeCase() {
   const choice = catalogue[caseSelect.selectedIndex];
@@ -84,4 +109,14 @@ function changeCase() {
 for (const item of catalogue) caseSelect.add(new Option(item.title,item.id));
 caseSelect.addEventListener("change",changeCase);
 sizeSelect.addEventListener("change",changeVideo);
-if (catalogue.length) { document.getElementById("viewer").hidden=false; changeCase(); }
+if (catalogue.length) {
+  viewer.hidden=false;
+  const params = new URLSearchParams(location.search);
+  const selected = catalogue.find(c => c.id === params.get("case"));
+  if (selected) caseSelect.value=selected.id;
+  changeCase();
+  if (catalogue[caseSelect.selectedIndex].sizes.includes(params.get("size"))) {
+    sizeSelect.value=params.get("size");
+    changeVideo();
+  }
+}
