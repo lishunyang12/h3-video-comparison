@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="对同一段 Pika H3 Flex 样片逐帧比较 2K IC 前后的完整画面、人脸和材质细节。">
+  <title>Pika 原片与 2K IC · H3 Video Lab</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../facerefine/face.css">
+  <link rel="stylesheet" href="comparison.css">
+  <script defer src="../facerefine/player.js"></script>
+  <script defer src="samples.js"></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">H3</span> VIDEO LAB</a>
+    <a class="quiet-link" href="../facerefine/">FaceRefine 对比</a>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div class="intro-grid">
+        <h1 id="title">Pika 原片与<br><em>2K IC</em> 输出</h1>
+        <div class="intro-copy">
+          <p>同一段情景喜剧，左边是 Pika H3 Flex 的 768p 原片，右边是直接用 Open-H3-Regenerate-2K-IC 处理的画面。两边都没有加 FaceRefine。</p>
+          <div class="intro-meta"><span>123 帧</span><span>24 fps</span><span>约 5.1 秒</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="full" aria-labelledby="full-heading">
+      <div class="section-heading"><h2 id="full-heading">完整画面</h2><a href="#samples">查看原尺寸局部</a></div>
+      <div class="video-grid">
+        <article class="video-panel">
+          <div class="video-label"><h3>处理前 · Pika 原片</h3></div>
+          <video id="direct" controls playsinline muted preload="metadata" poster="media/pika.webp" width="1344" height="768" aria-label="处理前，Pika H3 Flex" src="media/pika-768p.mp4"></video>
+          <div class="video-caption"><span>1344 × 768</span><a href="media/pika-768p.mp4" download>下载对照片段</a></div>
+        </article>
+        <article class="video-panel">
+          <div class="video-label"><h3>处理后 · 2K IC</h3></div>
+          <video id="refined" controls playsinline muted preload="metadata" poster="../facerefine/media/direct-2k.webp" width="2560" height="1440" aria-label="处理后，直接 2K IC" src="../facerefine/media/direct-2k.mp4"></video>
+          <div class="video-caption"><span>2560 × 1440</span><a href="../facerefine/media/direct-original.mp4" download>下载 IC 原始输出</a></div>
+        </article>
+      </div>
+      <div class="transport" id="transport" hidden>
+        <div class="transport-top">
+          <button type="button" id="play-pair" class="primary-button">同步播放</button>
+          <button type="button" id="prev" class="secondary-button">上一帧</button>
+          <button type="button" id="next" class="secondary-button">下一帧</button>
+          <label class="audio-toggle"><input type="checkbox" id="sound"> 播放原声</label>
+        </div>
+        <div class="scrub"><input id="position" type="range" value="0" min="0" max="122" step="1" aria-label="同步选择画面帧"><output id="frame" for="position">第 1 / 123 帧</output></div>
+        <p role="status" id="status" hidden></p>
+      </div>
+      <p class="caption">第 74 帧切到近景。两路按相同帧号播放，原声取自 Pika 样片。</p>
+    </section>
+
+    <section id="samples" aria-labelledby="samples-heading">
+      <div class="section-heading"><h2 id="samples-heading">同一帧的细节</h2></div>
+      <p class="caption">左边将原片用双三次插值放到相同尺寸，右边从 IC 原始输出取图。每栏截取同位置的 512 × 512 像素，点击图片可放大。</p>
+      <div class="samples">
+        <details name="sample" id="lamp" open>
+          <summary>灯罩和灯座 <span>第 37 帧 · 1.50 秒</span></summary>
+          <div class="crop-legend"><span>Pika 原片放大</span><span>2K IC</span></div>
+          <a href="media/lamp.webp"><img width="1024" height="512" src="media/lamp.webp" alt="左原片，右 2K IC，灯罩褶边与陶瓷灯座花纹的同帧对比"></a>
+          <p>看陶瓷灯座的橙色花瓣和白色卷纹。IC 让轮廓更容易分开，也重画了一些细小线条。</p>
+        </details>
+        <details name="sample" id="close-face">
+          <summary>近景人脸 <span>第 97 帧 · 4.00 秒</span></summary>
+          <div class="crop-legend"><span>Pika 原片放大</span><span>2K IC</span></div>
+          <a href="media/close-face.webp"><img width="1024" height="512" loading="lazy" src="media/close-face.webp" alt="左原片，右 2K IC，近景中眼线、唇缘与皮肤的同帧对比"></a>
+          <p>上眼线和唇缘更清楚，脸颊看起来也更平滑。说话时的嘴形和视线在两边都能辨认。</p>
+        </details>
+        <details name="sample" id="dog">
+          <summary>狗的毛发与项圈 <span>第 97 帧 · 4.00 秒</span></summary>
+          <div class="crop-legend"><span>Pika 原片放大</span><span>2K IC</span></div>
+          <a href="media/dog.webp"><img width="1024" height="512" loading="lazy" src="media/dog.webp" alt="左原片，右 2K IC，狗耳朵下的白毛与项圈的同帧对比"></a>
+          <p>项圈前几绺白毛在 IC 输出里分得更开，弯曲的形状也略有变化。</p>
+        </details>
+        <details name="sample" id="wide-face">
+          <summary>远景人脸 <span>第 37 帧 · 1.50 秒</span></summary>
+          <div class="crop-legend"><span>Pika 原片放大</span><span>2K IC</span></div>
+          <a href="media/wide-face.webp"><img width="1024" height="512" loading="lazy" src="media/wide-face.webp" alt="左原片，右 2K IC，远景人脸的同帧对比"></a>
+          <p>头发外缘和衣领更干净，远景的眼睛和嘴部仍然偏软。</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="motion" aria-labelledby="motion-heading">
+      <div class="section-heading"><h2 id="motion-heading">人脸局部 · 连续 123 帧</h2></div>
+      <div class="crop-legend"><span>Pika 原片放大</span><span>2K IC</span></div>
+      <video id="crop-video" controls playsinline muted preload="metadata" poster="media/detail.webp" width="1024" height="512" aria-label="人脸局部视频，左原片放大、右 2K IC" src="media/detail.mp4"></video>
+      <p class="caption">两栏合在同一条视频里。远景跟随人脸，切近景后保持同一取景区域。</p>
+    </section>
+    <footer>
+      <a href="https://huggingface.co/Pika-Labs/Pika-H3-Flex/resolve/main/assets/showcases/sitcom-story.mp4">Pika 完整原片</a>
+      <a href="https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K-IC">2K IC 模型 · 本次使用 up3 / Seed 42</a>
+    </footer>
+  </main>
+</body>
+</html>

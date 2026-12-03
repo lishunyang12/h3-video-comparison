@@ -30,3 +30,4 @@ video { height: auto; }
   .audio-toggle { margin-left: 0; }
   .scrub { gap: .5rem; }
 }
+.comparison-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 1rem; }
