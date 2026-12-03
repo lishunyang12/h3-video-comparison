@@ -1,0 +1,346 @@
+{
+  "case": {
+    "case": "cafe-text-three-shots",
+    "prompt": "A nine-second photorealistic live-action cafe commercial made of exactly three distinct shots, with clean hard cuts at 3 seconds and 6 seconds. Keep the same bright morning cafe and the same two adult characters throughout. Shot 1, 0-3 seconds: a wide exterior establishing view of the cafe storefront. A large physical storefront sign reads exactly \"晨光咖啡\" with \"MORNING CAFE\" beneath it. The sign is front-facing, in focus and easy to read. Slow camera push-in. Hard cut. Shot 2, 3-6 seconds: an interior medium waist-up shot of an adult barista handing a white paper coffee cup to an adult customer. Their hands briefly overlap around the cup, then the customer accepts it. The black printed word \"COFFEE\" on the cup faces the camera. Realistic faces, hands and coordinated motion. Hard cut. Shot 3, 6-9 seconds: a tight close-up of the same cup held above the counter in the customer's hands. The printed word \"COFFEE\" is large, sharp and readable, with gentle steam rising. Rack focus from the fingertips to the printed word. Natural morning light, realistic textures, coherent scene continuity, three clearly different shot sizes. All letters are physically present on the storefront sign or cup. Quiet cafe ambience and soft cup-handling sounds, no music, no speech.",
+    "size": "1344x768",
+    "num_frames": 220,
+    "fps": 24,
+    "seed": 12345,
+    "warmup_requests": null,
+    "measured_requests": 1,
+    "target_text": [
+      "晨光咖啡",
+      "MORNING CAFE",
+      "COFFEE"
+    ],
+    "requested_shots": [
+      {
+        "seconds": [
+          0,
+          3
+        ],
+        "framing": "wide exterior storefront sign"
+      },
+      {
+        "seconds": [
+          3,
+          6
+        ],
+        "framing": "medium interior handover"
+      },
+      {
+        "seconds": [
+          6,
+          9
+        ],
+        "framing": "tight close-up cup lettering and fingers"
+      }
+    ],
+    "execution": "three models concurrently on disjoint 2+2+2 B200 GPUs",
+    "expected_num_frames": 226,
+    "frame_alignment": "H3 aligns requested video frames upward to 17n+5; 220 requested -> 226 actual"
+  },
+  "profiles": {
+    "minimax-h3-bf16": {
+      "gpus": 2,
+      "warmup_requests": 0,
+      "measured_requests": 1,
+      "serve_args": [
+        "vllm",
+        "serve",
+        "/hf/models--MiniMaxAI--MiniMax-H3/snapshots/42ed227ee7df40d41602854ae760620d6eb651fe/FL2VA",
+        "--omni",
+        "--trust-remote-code",
+        "--task-type",
+        "fl2va",
+        "--num-gpus",
+        "2",
+        "--tensor-parallel-size",
+        "2",
+        "--text-encoder-tp-size",
+        "2",
+        "--usp",
+        "1",
+        "--ring",
+        "1",
+        "--vae-patch-parallel-size",
+        "2",
+        "--vae-parallel-mode",
+        "tile",
+        "--vae-use-tiling",
+        "--enforce-eager",
+        "--diffusion-attention-backend",
+        "CUDNN_ATTN",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18079"
+      ],
+      "text_encoder_offload": false
+    },
+    "pika-h3-bf16": {
+      "gpus": 2,
+      "warmup_requests": 1,
+      "measured_requests": 1,
+      "serve_args": [
+        "vllm",
+        "serve",
+        "Pika-Labs/Pika-H3-Flex",
+        "--omni",
+        "--trust-remote-code",
+        "--task-type",
+        "fl2va",
+        "--num-gpus",
+        "2",
+        "--tensor-parallel-size",
+        "2",
+        "--text-encoder-tp-size",
+        "2",
+        "--usp",
+        "1",
+        "--ring",
+        "1",
+        "--vae-patch-parallel-size",
+        "2",
+        "--vae-parallel-mode",
+        "tile",
+        "--vae-use-tiling",
+        "--enforce-eager",
+        "--diffusion-attention-backend",
+        "CUDNN_ATTN",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18079",
+        "--revision",
+        "3ff166447d5edb1406107ab8370c42000ce173e4",
+        "--additional-config",
+        "{\"pika_base_model_path\": \"/hf/models--MiniMaxAI--MiniMax-H3/snapshots/42ed227ee7df40d41602854ae760620d6eb651fe\"}"
+      ],
+      "text_encoder_offload": false
+    },
+    "pika-nvfp4": {
+      "gpus": 2,
+      "warmup_requests": 1,
+      "measured_requests": 1,
+      "serve_args": [
+        "vllm",
+        "serve",
+        "/hf/models--FastVideo--Pika-H3-Flex-NVFP4-QAD/snapshots/0434eb89466c15ab451cb92fdd20995b4a2d1f1a",
+        "--omni",
+        "--trust-remote-code",
+        "--task-type",
+        "fl2va",
+        "--num-gpus",
+        "2",
+        "--tensor-parallel-size",
+        "2",
+        "--text-encoder-tp-size",
+        "2",
+        "--usp",
+        "1",
+        "--ring",
+        "1",
+        "--vae-patch-parallel-size",
+        "2",
+        "--vae-parallel-mode",
+        "tile",
+        "--vae-use-tiling",
+        "--enforce-eager",
+        "--diffusion-attention-backend",
+        "CUDNN_ATTN",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18079",
+        "--additional-config",
+        "{\"pika_base_model_path\": \"/hf/models--MiniMaxAI--MiniMax-H3/snapshots/42ed227ee7df40d41602854ae760620d6eb651fe\"}"
+      ],
+      "text_encoder_offload": false
+    }
+  },
+  "gpu_assignments": {
+    "minimax-h3-bf16": {
+      "count": 2,
+      "model": "NVIDIA B200"
+    },
+    "pika-h3-bf16": {
+      "count": 2,
+      "model": "NVIDIA B200"
+    },
+    "pika-nvfp4": {
+      "count": 2,
+      "model": "NVIDIA B200"
+    }
+  },
+  "timings": {
+    "minimax-h3-bf16": {
+      "profile": "minimax-h3-bf16",
+      "gpus": 2,
+      "warmup_requests": 0,
+      "timing_scope": "HTTP request start to receipt of complete MP4; excludes model loading; warmup count varies by profile; one measured request; profiles run concurrently",
+      "warmup": null,
+      "measured": [
+        {
+          "run": "measured-1",
+          "seed": 12345,
+          "seconds": 212.3841785019995,
+          "status": 200,
+          "bytes": 12187825,
+          "content_type": "video/mp4",
+          "sha256": "05bd44bf27516364a150d887e6837696f54c229c2d2e821e04825283c034976e"
+        }
+      ],
+      "median_seconds": 212.3841785019995,
+      "min_seconds": 212.3841785019995,
+      "max_seconds": 212.3841785019995
+    },
+    "pika-h3-bf16": {
+      "profile": "pika-h3-bf16",
+      "gpus": 2,
+      "warmup_requests": 1,
+      "timing_scope": "HTTP request start to receipt of complete MP4; excludes model loading; warmup count varies by profile; one measured request; profiles run concurrently",
+      "warmup": {
+        "run": "warmup",
+        "seed": 12344,
+        "seconds": 52.129908182999316,
+        "status": 200,
+        "bytes": 14677357,
+        "content_type": "video/mp4",
+        "sha256": "cd3c084e3e11069cd6218c6b972ea922a8ff4270b496c5a01d4723d617c70693"
+      },
+      "measured": [
+        {
+          "run": "measured-1",
+          "seed": 12345,
+          "seconds": 29.60676194500047,
+          "status": 200,
+          "bytes": 12241675,
+          "content_type": "video/mp4",
+          "sha256": "26347c78444bdff97a9d68449d0614b71f155124252566bd978f04ec2fda6e3a"
+        }
+      ],
+      "median_seconds": 29.60676194500047,
+      "min_seconds": 29.60676194500047,
+      "max_seconds": 29.60676194500047
+    },
+    "pika-nvfp4": {
+      "profile": "pika-nvfp4",
+      "gpus": 2,
+      "warmup_requests": 1,
+      "timing_scope": "HTTP request start to receipt of complete MP4; excludes model loading; warmup count varies by profile; one measured request; profiles run concurrently",
+      "warmup": {
+        "run": "warmup",
+        "seed": 12344,
+        "seconds": 112.97075954699994,
+        "status": 200,
+        "bytes": 15024966,
+        "content_type": "video/mp4",
+        "sha256": "70e38a42a30b10aa6a7b836db226bdeff68b81d56da3d7421b91b0226e3ea667"
+      },
+      "measured": [
+        {
+          "run": "measured-1",
+          "seed": 12345,
+          "seconds": 28.597896684999796,
+          "status": 200,
+          "bytes": 12487648,
+          "content_type": "video/mp4",
+          "sha256": "33eaebce6a2299242abd439a7df646a5e3ecfbf7843d7af26e52376b1513a89d"
+        }
+      ],
+      "median_seconds": 28.597896684999796,
+      "min_seconds": 28.597896684999796,
+      "max_seconds": 28.597896684999796
+    }
+  },
+  "media": {
+    "minimax-h3-bf16": {
+      "width": 1344,
+      "height": 768,
+      "fps": "24",
+      "audio_rate": 32000,
+      "audio_channels": 2,
+      "sha256": "05bd44bf27516364a150d887e6837696f54c229c2d2e821e04825283c034976e",
+      "decoded_video_frames": 226,
+      "continuous_24fps": true,
+      "audio_samples_per_channel": 302080,
+      "audio_rms": 0.10723804991492532
+    },
+    "pika-h3-bf16": {
+      "width": 1344,
+      "height": 768,
+      "fps": "24",
+      "audio_rate": 32000,
+      "audio_channels": 2,
+      "sha256": "26347c78444bdff97a9d68449d0614b71f155124252566bd978f04ec2fda6e3a",
+      "decoded_video_frames": 226,
+      "continuous_24fps": true,
+      "audio_samples_per_channel": 302080,
+      "audio_rms": 0.22599075395549625
+    },
+    "pika-nvfp4": {
+      "width": 1344,
+      "height": 768,
+      "fps": "24",
+      "audio_rate": 32000,
+      "audio_channels": 2,
+      "sha256": "33eaebce6a2299242abd439a7df646a5e3ecfbf7843d7af26e52376b1513a89d",
+      "decoded_video_frames": 226,
+      "continuous_24fps": true,
+      "audio_samples_per_channel": 302080,
+      "audio_rms": 0.11110718721844987
+    }
+  },
+  "requests": {
+    "minimax-h3-bf16": {
+      "prompt": "A nine-second photorealistic live-action cafe commercial made of exactly three distinct shots, with clean hard cuts at 3 seconds and 6 seconds. Keep the same bright morning cafe and the same two adult characters throughout. Shot 1, 0-3 seconds: a wide exterior establishing view of the cafe storefront. A large physical storefront sign reads exactly \"晨光咖啡\" with \"MORNING CAFE\" beneath it. The sign is front-facing, in focus and easy to read. Slow camera push-in. Hard cut. Shot 2, 3-6 seconds: an interior medium waist-up shot of an adult barista handing a white paper coffee cup to an adult customer. Their hands briefly overlap around the cup, then the customer accepts it. The black printed word \"COFFEE\" on the cup faces the camera. Realistic faces, hands and coordinated motion. Hard cut. Shot 3, 6-9 seconds: a tight close-up of the same cup held above the counter in the customer's hands. The printed word \"COFFEE\" is large, sharp and readable, with gentle steam rising. Rack focus from the fingertips to the printed word. Natural morning light, realistic textures, coherent scene continuity, three clearly different shot sizes. All letters are physically present on the storefront sign or cup. Quiet cafe ambience and soft cup-handling sounds, no music, no speech.",
+      "size": "1344x768",
+      "num_frames": "220",
+      "fps": "24",
+      "seed": "12345",
+      "guidance_scale": "1.0",
+      "num_inference_steps": "50",
+      "extra_params": "{\"task\": \"t2va\", \"aspect_ratio\": \"16:9\", \"flow_shift\": 12, \"audio_flow_shift\": 3}"
+    },
+    "pika-h3-bf16": {
+      "prompt": "A nine-second photorealistic live-action cafe commercial made of exactly three distinct shots, with clean hard cuts at 3 seconds and 6 seconds. Keep the same bright morning cafe and the same two adult characters throughout. Shot 1, 0-3 seconds: a wide exterior establishing view of the cafe storefront. A large physical storefront sign reads exactly \"晨光咖啡\" with \"MORNING CAFE\" beneath it. The sign is front-facing, in focus and easy to read. Slow camera push-in. Hard cut. Shot 2, 3-6 seconds: an interior medium waist-up shot of an adult barista handing a white paper coffee cup to an adult customer. Their hands briefly overlap around the cup, then the customer accepts it. The black printed word \"COFFEE\" on the cup faces the camera. Realistic faces, hands and coordinated motion. Hard cut. Shot 3, 6-9 seconds: a tight close-up of the same cup held above the counter in the customer's hands. The printed word \"COFFEE\" is large, sharp and readable, with gentle steam rising. Rack focus from the fingertips to the printed word. Natural morning light, realistic textures, coherent scene continuity, three clearly different shot sizes. All letters are physically present on the storefront sign or cup. Quiet cafe ambience and soft cup-handling sounds, no music, no speech.",
+      "size": "1344x768",
+      "num_frames": "220",
+      "fps": "24",
+      "seed": "12345",
+      "guidance_scale": "1.0",
+      "num_inference_steps": "6",
+      "extra_params": "{\"task\": \"t2va\", \"aspect_ratio\": \"16:9\", \"flow_shift\": 12, \"audio_flow_shift\": 3}"
+    },
+    "pika-nvfp4": {
+      "prompt": "A nine-second photorealistic live-action cafe commercial made of exactly three distinct shots, with clean hard cuts at 3 seconds and 6 seconds. Keep the same bright morning cafe and the same two adult characters throughout. Shot 1, 0-3 seconds: a wide exterior establishing view of the cafe storefront. A large physical storefront sign reads exactly \"晨光咖啡\" with \"MORNING CAFE\" beneath it. The sign is front-facing, in focus and easy to read. Slow camera push-in. Hard cut. Shot 2, 3-6 seconds: an interior medium waist-up shot of an adult barista handing a white paper coffee cup to an adult customer. Their hands briefly overlap around the cup, then the customer accepts it. The black printed word \"COFFEE\" on the cup faces the camera. Realistic faces, hands and coordinated motion. Hard cut. Shot 3, 6-9 seconds: a tight close-up of the same cup held above the counter in the customer's hands. The printed word \"COFFEE\" is large, sharp and readable, with gentle steam rising. Rack focus from the fingertips to the printed word. Natural morning light, realistic textures, coherent scene continuity, three clearly different shot sizes. All letters are physically present on the storefront sign or cup. Quiet cafe ambience and soft cup-handling sounds, no music, no speech.",
+      "size": "1344x768",
+      "num_frames": "220",
+      "fps": "24",
+      "seed": "12345",
+      "guidance_scale": "1.0",
+      "num_inference_steps": "6",
+      "extra_params": "{\"task\": \"t2va\", \"aspect_ratio\": \"16:9\", \"flow_shift\": 12, \"audio_flow_shift\": 3}"
+    }
+  },
+  "nvfp4_vs_pika_bf16_single_warmed_request_ratio": 1.0352776034934712,
+  "runtime": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu130",
+    "diffusers": "0.42.1",
+    "code_commit": "f6f1d7529a7d21e69898a8e03d7278b8fdf5dbac",
+    "gpu_total": 6,
+    "gpus_per_profile": 2,
+    "tp": 2,
+    "text_encoder_tp": 2,
+    "vae_patch_parallel": 2,
+    "usp": 1,
+    "ring": 1,
+    "attention": "CUDNN_ATTN",
+    "eager": true,
+    "text_encoder_offload": false,
+    "execution": "concurrent on disjoint GPU pairs",
+    "scope": "One measured request per model; MiniMax is first request; both Pika profiles have one full-shape warmup. Includes complete MP4 return, excludes loading. Concurrent generation is prioritized over an isolated performance benchmark."
+  }
+}
